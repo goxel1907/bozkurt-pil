@@ -13,6 +13,6 @@ workflows:
       - name: APK derle
         script: |
           ./gradlew --no-daemon assembleRelease
-          cp app/build/outputs/apk/release/app-release.apk "BozkurtPil-1.0.${PROJECT_BUILD_NUMBER:-1}.apk"
+          cp app/build/outputs/apk/release/app-release.apk "BozkurtPil-1.0.$((100 + ${PROJECT_BUILD_NUMBER:-1})).apk"
     artifacts:
       - BozkurtPil-*.apk

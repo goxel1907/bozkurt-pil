@@ -11,7 +11,8 @@ android {
         applicationId = "com.goxel.bozkurtpil"
         minSdk = 26
         targetSdk = 35
-        versionCode = (System.getenv("PROJECT_BUILD_NUMBER") ?: "1").toInt()
+        // Codemagic derlemeleri elden verilen APK'lardan her zaman yeni sayılsın.
+        versionCode = System.getenv("PROJECT_BUILD_NUMBER")?.toInt()?.plus(100) ?: 2
         versionName = "1.0.$versionCode"
     }
 

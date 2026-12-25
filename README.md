@@ -13,9 +13,9 @@ Türk bayrağı, bozkurt, Atatürk, K. Atatürk imzası, 1881–193∞, Göktür
 Bütün derlemeler `app/kisisel.keystore` ile imzalanır; yenisi eskisinin üstüne kurulur. Bu anahtar herkese açıktır, Play Store için kullanılmaz.
 
 ## Telefonda açma
-- **Tam mod:** uygulamada “Erişilebilirlik ayarını aç” → Bozkurt Pil → aç. Android “Kısıtlanmış ayar” derse: Uygulama bilgisi → ⋮ → “Kısıtlanmış ayarlara izin ver”, sonra tekrar dene.
+- **Tam mod:** uygulamada “Erişilebilirlik ayarını aç” → Genel sekmesinin en altı → **İndirilen uygulamalar** → Bozkurt Pil → aç. Android “Kısıtlanmış ayar” derse: Uygulama bilgisi → ⋮ → “Kısıtlanmış ayarlara izin ver”, sonra tekrar dene.
 - **Basit mod:** “Diğer uygulamaların üzerinde göster” izni yeter; temalı pil görünmez, kolye sistemin pil simgesinden sarkar.
-- Xiaomi/HyperOS: uygulama bilgisinde **Otomatik başlatma**yı aç ve pil tasarrufunu **Kısıtlama yok** yap; yoksa sistem servisi kapatabilir.
+- Xiaomi/HyperOS: uygulama bilgisinde **Otomatik başlatma**yı aç ve pil tasarrufunu **Kısıtlama yok** yap, “Kullanılmıyorsa uygulama etkinliğini duraklat”ı kapat; yoksa sistem servisi kapatabilir.
 
 ## Yapı
 - `Fizik.kt` sarkaç (birim testli) · `Cizer.kt` pil/zincir/kolye çizimi · `Sahne.kt` pencereler, pil, sensör · `Servisler.kt` iki çalışma modu · `SarjEkrani.kt` şarj animasyonu

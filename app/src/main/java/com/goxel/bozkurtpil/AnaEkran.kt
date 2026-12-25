@@ -167,10 +167,15 @@ class AnaEkran : Activity(), SharedPreferences.OnSharedPreferenceChangeListener 
         kutu(durum, dp(14)) {
             it.addView(yazi("Tam mod", 18f, BEYAZ, true))
             it.addView(yazi("Pil ve kolye durum çubuğunun üstünde durur. Erişilebilirlik izni ister; ekranını okumaz.", 14f, SOLUK).apply { setPadding(0, dp(4), 0, 0) })
-            it.addView(dugme("Erişilebilirlik ayarını aç", true) { startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) })
+            it.addView(dugme("Erişilebilirlik ayarını aç", true) {
+                AlertDialog.Builder(this).setTitle("Bozkurt Pil’i bul")
+                    .setMessage("Açılacak ekranda:\n\n1. “Genel” sekmesinde en alta in.\n2. “İndirilen uygulamalar”a dokun.\n3. “Bozkurt Pil”i seç ve anahtarı aç.\n\nBazı telefonlarda bu bölümün adı “Yüklü uygulamalar”dır.")
+                    .setPositiveButton("Ayarı aç") { _, _ -> startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) }
+                    .setNegativeButton("Vazgeç", null).show()
+            })
             it.addView(dugme("“Kısıtlanmış ayar” uyarısı çıktı", false) {
                 AlertDialog.Builder(this).setTitle("Kısıtlanmış ayarı aç")
-                    .setMessage("Android, mağaza dışından kurulan uygulamalarda bu izni önce kilitler.\n\n1. Açılacak uygulama bilgisi ekranında sağ üstteki ⋮ simgesine dokun.\n2. “Kısıtlanmış ayarlara izin ver”i seç.\n3. Buraya dönüp erişilebilirlik ayarından Bozkurt Pil’i aç.")
+                    .setMessage("Android, mağaza dışından kurulan uygulamalarda bu izni önce kilitler. Aşağıdaki seçenek, anahtarı bir kez açmayı denedikten sonra görünür.\n\n1. Açılacak uygulama bilgisi ekranında sağ üstteki ⋮ simgesine dokun.\n2. “Kısıtlanmış ayarlara izin ver”i seç.\n3. Buraya dönüp erişilebilirlik ayarından Bozkurt Pil’i aç.")
                     .setPositiveButton("Uygulama bilgisini aç") { _, _ -> startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName"))) }
                     .setNegativeButton("Vazgeç", null).show()
             })

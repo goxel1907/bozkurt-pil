@@ -81,7 +81,7 @@ class SarjEkrani(ctx: Context, ayar: Ayar, private val yuzde: Int, private val b
         val bw = min(w * .62f, 300 * dp); val by = y + 26 * dp; val bh = 10 * dp
         r.set(w / 2 - bw / 2, by, w / 2 + bw / 2, by + bh); p.color = 0x33FFFFFF; c.drawRoundRect(r, bh / 2, bh / 2, p)
         val t = (sn / 1.1f).coerceIn(0f, 1f); val dolum = 1 - (1 - t) * (1 - t) * (1 - t)
-        r.right = r.left + bw * yuzde / 100f * dolum; p.color = tema.ust; c.drawRoundRect(r, bh / 2, bh / 2, p)
+        r.right = r.left + bw * yuzde / 100f * dolum; p.color = if (tema == PilTema.GECE) tema.cerceveAcik else tema.ust; c.drawRoundRect(r, bh / 2, bh / 2, p)
         yazi.typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL); yazi.textSize = 17 * dp
         c.drawText(if (yuzde >= 100) "Pil dolu" else "Şarj oluyor", w / 2, by + 44 * dp, yazi)
         yazi.typeface = Typeface.create("serif", Typeface.ITALIC); yazi.textSize = 19 * dp; yazi.color = 0xFFF2CF86.toInt()
