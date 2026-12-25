@@ -95,6 +95,7 @@ class Sahne(private val ctx: Context, private val tur: Int) : SharedPreferences.
     private fun guncelle() {
         if (!gorunsun()) { kaldir(); return }
         val v = sus ?: SusView(ctx, ayar).also { it.yuzde = yuzde; it.sarj = sarj }
+        v.pilCizilebilir = tur == WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY
         v.uygula()
         val tasarruf = guc.isPowerSaveMode
         v.kareAraligi = if (tasarruf) 32_000_000L else 15_000_000L

@@ -14,7 +14,7 @@ Bütün derlemeler `app/kisisel.keystore` ile imzalanır; yenisi eskisinin üst�
 
 ## Telefonda açma
 - **Tam mod:** uygulamada “Erişilebilirlik ayarını aç” → Bozkurt Pil → aç. Android “Kısıtlanmış ayar” derse: Uygulama bilgisi → ⋮ → “Kısıtlanmış ayarlara izin ver”, sonra tekrar dene.
-- **Basit mod:** “Diğer uygulamaların üzerinde göster” izni yeter; sistemin pil simgesi önde kalır.
+- **Basit mod:** “Diğer uygulamaların üzerinde göster” izni yeter; temalı pil görünmez, kolye sistemin pil simgesinden sarkar.
 - Xiaomi/HyperOS: uygulama bilgisinde **Otomatik başlatma**yı aç ve pil tasarrufunu **Kısıtlama yok** yap; yoksa sistem servisi kapatabilir.
 
 ## Yapı

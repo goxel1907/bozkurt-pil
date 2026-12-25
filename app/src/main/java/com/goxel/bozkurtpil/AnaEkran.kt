@@ -95,7 +95,7 @@ class AnaEkran : Activity(), SharedPreferences.OnSharedPreferenceChangeListener 
         }
         baslik(kok, "Davranış")
         kutu(kok) {
-            anahtar(it, "Pil göstergesi", "Kapalıyken yalnız kolye sarkar", Ayar.PIL, ayar.pilGoster)
+            anahtar(it, "Pil göstergesi", "Yalnız Tam modda görünür", Ayar.PIL, ayar.pilGoster)
             anahtar(it, "Telefonu eğince sallansın", "Hareket sensörünü kullanır", Ayar.SENSOR, ayar.sensor)
             anahtar(it, "Şarj animasyonu", "Şarja takınca tam ekran gösterir", Ayar.SARJ, ayar.sarjEkrani)
             anahtar(it, "Parmakla sallama", "Kolyenin altında kalan düğmelere basılamaz", Ayar.DOKUN, ayar.dokun)
@@ -177,7 +177,7 @@ class AnaEkran : Activity(), SharedPreferences.OnSharedPreferenceChangeListener 
         }
         kutu(durum, dp(10)) {
             it.addView(yazi("Basit mod", 18f, BEYAZ, true))
-            it.addView(yazi(if (basit) "Açık. Sistem simgeleri kolyenin önünde kalır." else "Daha az izin ister, ancak sistemin kendi pil simgesi kolyenin önünde kalır.", 14f, if (basit) YESIL else SOLUK).apply { setPadding(0, dp(4), 0, 0) })
+            it.addView(yazi(if (basit) "Açık. Kolye sistemin pil simgesinden sarkıyor." else "Daha az izin ister. Temalı pil görünmez, kolye sistemin kendi pil simgesinden sarkar.", 14f, if (basit) YESIL else SOLUK).apply { setPadding(0, dp(4), 0, 0) })
             it.addView(dugme(if (basit) "Basit modu kapat" else "Basit modu aç", false) { if (basit) katmanKapat() else katmanAc() })
         }
     }

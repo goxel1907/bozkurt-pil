@@ -23,13 +23,16 @@ class SusView(ctx: Context, private val ayar: Ayar, private val onizleme: Boolea
 
     var yuzde = 100; set(v) { if (field != v) { field = v; invalidate() } }
     var sarj = false; set(v) { if (field != v) { field = v; fizik.it(if (v) 1.4f else -.9f); invalidate() } }
+    /** Basit modda kapalıdır: sistem simgeleri önde kaldığı için kolye sistemin pilinden sarkar. */
+    var pilCizilebilir = true
+    private val pilVar get() = ayar.pilGoster && pilCizilebilir
     /** İki kare arası en az süre (ns). */
     var kareAraligi = 15_000_000L
 
     private var kolyeBoy = 0f; private var zincirBoy = 0f; var pilBoy = 0f; private set
     /** Pilin ortasının görünüm içindeki yeri. */
     var ankrajX = 0f; var pilY = 0f
-    private val asma get() = pilY + if (ayar.pilGoster) pilBoy * .46f else 0f
+    private val asma get() = pilY + if (pilVar || !pilCizilebilir) pilBoy * .46f else 0f
 
     fun uygula() {
         if (yuklu != ayar.kolye) { yuklu = ayar.kolye; kolyeCizer.yukle(ayar.kolye) }
@@ -73,7 +76,7 @@ class SusView(ctx: Context, private val ayar: Ayar, private val onizleme: Boolea
     override fun onDraw(c: Canvas) {
         kolyeCizer.zincir(c, fizik, ankrajX, asma, 8.5f * dp * (ayar.boy / 84f).coerceIn(.7f, 1.3f))
         kolyeCizer.kolye(c, fizik, ankrajX, asma, kolyeBoy)
-        if (ayar.pilGoster) pil.ciz(c, ankrajX - pilBoy * PilCizer.ORAN / 2, pilY - pilBoy / 2, pilBoy, yuzde, sarj, ayar.tema, (son - bas) / 1e9f)
+        if (pilVar) pil.ciz(c, ankrajX - pilBoy * PilCizer.ORAN / 2, pilY - pilBoy / 2, pilBoy, yuzde, sarj, ayar.tema, (son - bas) / 1e9f)
     }
 
     private var x0 = 0f; private var t0 = 0L
