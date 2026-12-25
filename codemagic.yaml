@@ -1,0 +1,18 @@
+workflows:
+  bozkurt-pil-apk:
+    name: Bozkurt Pil APK
+    max_build_duration: 30
+    instance_type: mac_mini_m2
+    environment:
+      java: 17
+    scripts:
+      - name: Android SDK yolu
+        script: echo "sdk.dir=${ANDROID_SDK_ROOT:-$ANDROID_HOME}" > "$CM_BUILD_DIR/local.properties"
+      - name: Testler
+        script: ./gradlew --no-daemon testReleaseUnitTest
+      - name: APK derle
+        script: |
+          ./gradlew --no-daemon assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk "BozkurtPil-1.0.${PROJECT_BUILD_NUMBER:-1}.apk"
+    artifacts:
+      - BozkurtPil-*.apk

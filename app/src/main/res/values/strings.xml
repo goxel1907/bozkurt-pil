@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Bozkurt Pil</string>
+    <string name="erisim_aciklama">Pil göstergesini ve sallanan kolyeyi durum çubuğunun üstüne çizmek için kullanılır. Ekran içeriğini okumaz, tuş kaydetmez, internete bağlanmaz.</string>
+</resources>
